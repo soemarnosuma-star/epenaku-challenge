@@ -1,0 +1,36 @@
+name: Test ePenaku Challenge
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text()
+          scripts = re.findall(r'<script>([\s\S]*?)</script>', html)
+          assert len(scripts) == 1, "Expected one embedded app script"
+          Path("/tmp/epenaku-app.js").write_text(scripts[0])
+          print("App script extracted")
+          PY
+          node --check /tmp/epenaku-app.js
+      - name: Install Playwright and browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test all three quiz journeys and navigation
+        run: node tests/smoke.cjs
