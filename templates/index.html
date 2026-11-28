@@ -15,7 +15,8 @@ const items=[
 {slug:'it',title:'IT & Hotel Technology',concept:'Electric Blue',color:'#2176B7'},
 {slug:'executive',title:'Executive Management',concept:'Midnight Gold',color:'#A78232'}];
 const list=document.querySelector('#list');
-items.forEach(x=>{
+const selected = new URLSearchParams(location.search).get('file');
+items.filter(x=>!selected||x.slug===selected).forEach(x=>{
 const card=document.createElement('article');card.className='card';card.style.setProperty('--color',x.color);
 const meta=document.createElement('div');meta.className='meta';meta.textContent='10 SLIDE · PPTX';
 const h=document.createElement('h2');h.textContent=x.title;
