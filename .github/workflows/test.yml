@@ -34,3 +34,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test all three quiz journeys and navigation
         run: node tests/smoke.cjs
+
+      - name: Test public WordPress search and topic suggestion journey
+        run: node tests/wordpress.cjs
