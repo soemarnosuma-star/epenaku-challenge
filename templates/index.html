@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Unduh Template Presentasi ePenaku — 5 Departemen</title>
+<meta name="description" content="Unduh lima template PowerPoint meeting hotel ePenaku, siap edit dengan 10 slide dan contoh KPI."/>
+<style>body{background:#f2f7f8;color:#103d42;font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:880px;margin:0 auto;padding:32px 18px}a{color:#0a666c}h1{font-size:clamp(1.65rem,5vw,2.5rem);margin:.5rem 0}p{line-height:1.6}.brand{color:#00777b;font-weight:800;font-size:1.3rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:24px 0}.card{border:1px solid #dbe7ea;background:white;border-radius:18px;border-top:7px solid var(--color);padding:21px;display:flex;flex-direction:column;gap:13px}.card h2{font-size:1.2rem;margin:0}.card p{margin:0;flex:1;color:#587379}.card .meta{font-size:.82rem;letter-spacing:2px;font-weight:800;color:var(--color)}button{background:var(--color);color:white;padding:14px 12px;border:0;border-radius:11px;cursor:pointer;font:700 1rem system-ui}button:disabled{opacity:.5;cursor:wait}.status{font-size:.85rem;min-height:1.4rem}footer{margin:30px 0;color:#607b80;font-size:.86rem}</style>
+</head><body><div class="brand">ePenaku</div><h1>Template Presentasi Meeting Hotel</h1><p>5 departemen tambahan · 10 slide per template · Format <strong>PPTX</strong> yang dapat diedit di PowerPoint. Contoh KPI dan angka pada seluruh template bersifat fiktif.</p>
+<div id="list" class="grid"></div>
+<p><a href="https://sumarnork.wordpress.com/2026/11/16/template-presentasi-meeting-hotel/">Kembali ke artikel ePenaku</a></p>
+<footer>Template disediakan ePenaku sebagai referensi edukasi dan bahan pengembangan presentasi kerja. Jangan memasukkan data tamu atau karyawan nyata ke contoh publik.</footer>
+<script>
+const items=[
+{slug:'culinary',title:'Culinary & Kitchen',concept:'Copper Kitchen',color:'#C56D3D'},
+{slug:'revenue',title:'Revenue Management & Distribution',concept:'Indigo Forecast',color:'#4F63C7'},
+{slug:'purchasing',title:'Purchasing & Cost Control',concept:'Sage Supply',color:'#38745F'},
+{slug:'it',title:'IT & Hotel Technology',concept:'Electric Blue',color:'#2176B7'},
+{slug:'executive',title:'Executive Management',concept:'Midnight Gold',color:'#A78232'}];
+const list=document.querySelector('#list');
+items.forEach(x=>{
+const card=document.createElement('article');card.className='card';card.style.setProperty('--color',x.color);
+const meta=document.createElement('div');meta.className='meta';meta.textContent='10 SLIDE · PPTX';
+const h=document.createElement('h2');h.textContent=x.title;
+const p=document.createElement('p');p.textContent='Konsep: '+x.concept;
+const button=document.createElement('button');button.textContent='⬇ Unduh PPTX';
+const status=document.createElement('div');status.className='status';status.setAttribute('role','status');
+button.addEventListener('click',async()=>{
+button.disabled=true;button.textContent='Menyiapkan file…';status.textContent='';
+try{
+const res=await fetch('pptx/epenaku-meeting-'+x.slug+'.b64',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
+const base64=(await res.text()).trim();if(!/^[A-Za-z0-9+/=]+$/.test(base64))throw new Error('Berkas tidak valid');
+const binary=atob(base64);const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});const url=URL.createObjectURL(blob);
+const a=document.createElement('a');a.href=url;a.download='epenaku-meeting-'+x.slug+'.pptx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='Unduhan dimulai.';
+}catch(err){status.textContent='Gagal menyiapkan file. Muat ulang halaman dan coba lagi.';}finally{button.disabled=false;button.textContent='⬇ Unduh PPTX';}
+});
+card.append(meta,h,p,button,status);list.append(card);
+});
+</script></body></html>
