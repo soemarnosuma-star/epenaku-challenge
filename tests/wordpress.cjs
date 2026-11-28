@@ -49,6 +49,7 @@ const assert = require('node:assert/strict');
   const searchBox=await mobile.locator('.wp-block-search').first().boundingBox();
   const burgerBox=await loc.boundingBox();
   console.log('MOBILE_HEADER_GEOMETRY',JSON.stringify({search:searchBox,burger:burgerBox}));
+  console.log('SEARCH_COMPUTED',JSON.stringify(await mobile.locator('.wp-block-search').first().evaluate(el=>({outer:el.outerHTML.slice(0,700),width:getComputedStyle(el).width,minWidth:getComputedStyle(el).minWidth,parent:el.parentElement?.outerHTML.slice(0,500)}))));
   assert.ok(searchBox&&burgerBox,'Search and mobile burger not both visible');
   assert.ok(Math.abs((searchBox.y+searchBox.height/2)-(burgerBox.y+burgerBox.height/2))<25,'Mobile search and burger not aligned on same row');
   assert.ok(searchBox.x+searchBox.width<=burgerBox.x+6,'Search overlaps or is not before burger');
